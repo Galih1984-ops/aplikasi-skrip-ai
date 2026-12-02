@@ -11,6 +11,9 @@ BATAS_GRATIS = 2
 if "jumlah_pakai" not in st.session_state:
     st.session_state.jumlah_pakai = 0
 
+# --- LINK WHATSAPP ADMIN (082116631526) ---
+LINK_WA_ADMIN = "https://wa.me"
+
 # --- MENU SAMPING (SIDEBAR) UNTUK LOGIN VIP ---
 with st.sidebar:
     st.header("🔑 Akses Member VIP")
@@ -22,7 +25,8 @@ with st.sidebar:
     else:
         sisa = max(0, BATAS_GRATIS - st.session_state.jumlah_pakai)
         st.info(f"Status: Akun Gratis (Sisa kuota: {sisa}x)")
-        st.write("Ingin akses tanpa batas? Hubungi Admin via WhatsApp untuk membeli Kode VIP.")
+        st.write("Ingin akses tanpa batas? Klik tombol di bawah untuk membeli Kode VIP:")
+        st.link_button("💬 Beli Kode VIP via WhatsApp", LINK_WA_ADMIN)
 
 # --- HALAMAN UTAMA APLIKASI ---
 st.title("🎬 AI Generator Skrip Konten & Affiliate")
@@ -36,7 +40,8 @@ gaya_bahasa = st.selectbox("Gaya Bahasa:", ["Santai & Akrab", "Persuasif / Juala
 
 if st.button("Buat Skrip Video Sekarang"):
     if not status_vip and st.session_state.jumlah_pakai >= BATAS_GRATIS:
-        st.error("🔒 Kuota coba gratis Anda (2x) sudah habis! Silakan masukkan Kode VIP di menu sebelah kiri untuk lanjut.")
+        st.error("🔒 Kuota coba gratis Anda (2x) sudah habis! Silakan beli Kode VIP lewat tombol WhatsApp di bawah atau di menu sebelah kiri.")
+        st.link_button("💬 Beli Kode VIP via WhatsApp (0821-1663-1526)", LINK_WA_ADMIN)
     elif not produk_atau_topik.strip():
         st.warning("Isi dulu nama produk atau topik videonya!")
     else:
